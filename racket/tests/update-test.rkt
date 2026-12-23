@@ -31,8 +31,21 @@
 
 (test-case "manifest url joins base and file name"
   (check-equal? (u:manifest-url)
-                (string-append u:default-update-base-url
-                               "/update-manifest.json"))
+                "https://dl.jrtx.site/turlamai/autarx/releases/latest/download/update-manifest.json")
+  (check-equal? u:github-update-base-url
+                "https://github.com/turlamai/autarx/releases/latest/download")
+  ;; The manifest is read from the edge and the artifact from the same host;
+  ;; the signed size and SHA-256 are untouched by the rewrite.
+  (check-equal? (u:artifact-url-on
+                 u:edge-release-base
+                 "https://github.com/turlamai/autarx/releases/download/v9.9.9/autarx-9.9.9-windows-x64.zip")
+                "https://dl.jrtx.site/turlamai/autarx/releases/download/v9.9.9/autarx-9.9.9-windows-x64.zip")
+  (check-equal? (u:artifact-url-on
+                 u:github-release-base
+                 "https://github.com/turlamai/autarx/releases/download/v9.9.9/autarx-9.9.9-windows-x64.zip")
+                "https://github.com/turlamai/autarx/releases/download/v9.9.9/autarx-9.9.9-windows-x64.zip")
+  (check-equal? (u:artifact-url-on u:edge-release-base "https://example.com/other.zip")
+                "https://example.com/other.zip")
   (check-equal?
    (parameterize ([u:current-update-base-url "https://dl.example/autarx/"])
      (u:manifest-url))
