@@ -212,4 +212,4 @@ Rivet 重建（R0–R8）已完成：Racket 语义核心、字节兼容 JSON 的
 
 ## 许可证
 
-专有软件——© TuringLambdaAI，保留所有权利。见 [LICENSE](LICENSE)。
+专有软件——© TurLamAI，保留所有权利。见 [LICENSE](LICENSE)。

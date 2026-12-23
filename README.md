@@ -236,4 +236,4 @@ performance profiling on large OEM deliveries, and code signing (see
 
 ## License
 
-Proprietary — © TuringLambdaAI, all rights reserved. See [LICENSE](LICENSE).
+Proprietary — © TurLamAI, all rights reserved. See [LICENSE](LICENSE).
