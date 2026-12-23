@@ -9,4 +9,4 @@
 (define deps '("base" "crypto" "mcp-stdio"))
 (define build-deps '("rackunit-lib"))
 (define pkg-desc "Autarx AUTOSAR workbench — Racket domain core (Rivet rebuild)")
-(define pkg-authors '("turinglambdaai"))
+(define pkg-authors '("turlamai"))

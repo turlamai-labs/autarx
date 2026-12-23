@@ -1061,7 +1061,7 @@ winrt::fire_and_forget MainWindow::OnAbout(
   tagline.TextAlignment(mx::TextAlignment::Center);
   tagline.Margin({0, 0, 0, 8});
   auto copyright = mxc::TextBlock{};
-  copyright.Text(L"\u00A9 2026 TuringLambdaAI");
+  copyright.Text(L"\u00A9 2026 TurLamAI");
   copyright.TextAlignment(mx::TextAlignment::Center);
   copyright.FontSize(12);
   copyright.Opacity(0.75);
@@ -1079,7 +1079,7 @@ winrt::fire_and_forget MainWindow::OnAbout(
   auto issue = mxc::HyperlinkButton{};
   issue.Content(winrt::box_value(L"Report an Issue"));
   issue.NavigateUri(winrt::Windows::Foundation::Uri{
-      L"https://github.com/turinglambdaai/autarx/issues"});
+      L"https://github.com/turlamai/autarx/issues"});
   issue.HorizontalAlignment(mx::HorizontalAlignment::Center);
   issue.Padding({0, 0, 0, 0});
   panel.Children().Append(tagline);
