@@ -53,11 +53,11 @@ jobs:
           version: stable
           distribution: full
       - name: Install Rivet (catalog)
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
         shell: bash
       - name: Install shared MCP transport
         shell: bash
-        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
       - name: Link autarx core
         run: raco pkg install --auto --no-docs --name autarx-core --link "file://$(cygpath -m "$GITHUB_WORKSPACE/racket")"
         shell: bash
@@ -83,7 +83,7 @@ jobs:
           distribution: full
       - name: Install Rivet (catalog)
         shell: bash
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
       - name: Install WiX (v5; rivet's MSI toolchain)
         shell: bash
         run: dotnet tool install --global wix --version 5.0.2
@@ -92,7 +92,7 @@ jobs:
         run: raco pkg install --auto --no-docs crypto
       - name: Install shared MCP transport
         shell: bash
-        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
       - name: Link autarx core
         shell: bash
         # cygpath -m: Racket needs a Windows-mixed path in the file:// URL —
@@ -132,7 +132,7 @@ jobs:
           version: stable
           distribution: full
       - name: Install Rivet (catalog)
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
       - uses: actions/download-artifact@v8
         with:
           path: dist
@@ -159,7 +159,7 @@ jobs:
           # the supply-chain gap this retires (shared/spec/UPDATE.md).
           racket scripts/make-update-feed.rkt \
             "${{ github.ref_name }}" dist \
-            "https://github.com/turlamai/autarx/releases/download/${{ github.ref_name }}"
+            "https://github.com/turlamai-labs/autarx/releases/download/${{ github.ref_name }}"
       - name: Sign the workbench update manifest (update-app-manifest.json)
         env:
           UPDATE_ED25519_PRIVATE_KEY_B64: ${{ secrets.UPDATE_ED25519_PRIVATE_KEY_B64 }}
@@ -216,19 +216,19 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="$(printf '%s' "$GITHUB_REF_NAME" | cut -c2-)"
-          if gh release view "$GITHUB_REF_NAME" -R turlamai/autarx >/dev/null 2>&1; then
-            gh release edit "$GITHUB_REF_NAME" -R turlamai/autarx --notes-file release-notes.md
-            gh release upload "$GITHUB_REF_NAME" public/* --clobber -R turlamai/autarx
+          if gh release view "$GITHUB_REF_NAME" -R turlamai-labs/autarx >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" -R turlamai-labs/autarx --notes-file release-notes.md
+            gh release upload "$GITHUB_REF_NAME" public/* --clobber -R turlamai-labs/autarx
           else
             gh release create "$GITHUB_REF_NAME" public/* \
-              -R turlamai/autarx \
+              -R turlamai-labs/autarx \
               --title "Autarx $VERSION" \
               --notes-file release-notes.md
           fi
-          gh release view "$GITHUB_REF_NAME" -R turlamai/autarx --json assets --jq '.assets[].name' |
+          gh release view "$GITHUB_REF_NAME" -R turlamai-labs/autarx --json assets --jq '.assets[].name' |
             while IFS= read -r name; do
               if [ ! -f "public/$name" ]; then
-                gh release delete-asset "$GITHUB_REF_NAME" "$name" --yes -R turlamai/autarx
+                gh release delete-asset "$GITHUB_REF_NAME" "$name" --yes -R turlamai-labs/autarx
               fi
             done
       - name: Attest public build provenance

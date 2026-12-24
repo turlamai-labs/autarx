@@ -46,11 +46,11 @@ jobs:
 
       - name: Install Rivet (catalog)
         shell: bash
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
 
       - name: Install shared MCP transport
         shell: bash
-        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
       - name: Install autarx core
         shell: bash
         # cygpath -m: Racket needs a Windows-mixed path in the file:// URL —
@@ -59,7 +59,7 @@ jobs:
 
       - name: Install Glaze for replacement host
         shell: bash
-        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
+        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai-labs/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
       - name: Compile replacement Glaze host
         shell: bash
         run: raco make host/main.rkt
@@ -100,13 +100,13 @@ jobs:
           version: '9.3'
       - name: Install Rivet (catalog)
         shell: bash
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
       - name: Install crypto (updater dependency)
         shell: pwsh
         run: raco pkg install --auto --no-docs crypto
       - name: Install shared MCP transport
         shell: bash
-        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
       - name: Install autarx core
         shell: bash
         # cygpath -m: Racket needs a Windows-mixed path in the file:// URL —

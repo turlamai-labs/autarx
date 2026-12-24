@@ -12,7 +12,7 @@ Engineering preview; the complete official workbench is planned as a purchase. N
 
 Autarx is a Windows-only product — it lives next to the vendor toolchain it serves (DaVinci, tresos, ISOLAR), which runs only on Windows. The CLI and MCP use the same Racket domain. Supported AUTOSAR scope is defined by the product contract, not every possible ARXML file.
 
-Use [official Releases](https://github.com/turlamai/autarx/releases), select an explicitly listed OS/architecture asset, read its release notes and check supplied checksums. An absent asset/platform is not a delivery promise. Preview builds may lack publisher signing or notarization; do not disable system-wide security protections to install them.
+Use [official Releases](https://github.com/turlamai-labs/autarx/releases), select an explicitly listed OS/architecture asset, read its release notes and check supplied checksums. An absent asset/platform is not a delivery promise. Preview builds may lack publisher signing or notarization; do not disable system-wide security protections to install them.
 
 ## Your first successful session
 
@@ -38,7 +38,7 @@ Back up data and read the destination release notes first. An in-app update chec
 
 ## Get help
 
-Report problems in [GitHub Issues](https://github.com/turlamai/autarx/issues), in English or Chinese. Include the version, OS/architecture, installation channel, steps, expected result and actual result. Reproduce with synthetic input first; do not attach keys, credentials, databases, private source documents or complete logs. Public support has no guaranteed response time.
+Report problems in [GitHub Issues](https://github.com/turlamai-labs/autarx/issues), in English or Chinese. Include the version, OS/architecture, installation channel, steps, expected result and actual result. Reproduce with synthetic input first; do not attach keys, credentials, databases, private source documents or complete logs. Public support has no guaranteed response time.
 
 ## Further reading
 
@@ -52,5 +52,5 @@ Report problems in [GitHub Issues](https://github.com/turlamai/autarx/issues), i
 The MCP server uses standard JSON-RPC initialization: send `initialize` with protocolVersion, capabilities and clientInfo, then `notifications/initialized`. Close stdin to end the session; the old `bye` line is not supported. Initialized requests to call tools (including unknown tools) retain best-effort auditing when the workspace already has a `.autarx` directory. Malformed protocol envelopes are rejected before dispatch. For source use, install `mcp-stdio` v0.1.0 before linking the core; the packaged CLI embeds the dependency.
 
 ```sh
-raco pkg install --auto --no-docs 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
 ```
