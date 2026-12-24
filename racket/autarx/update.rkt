@@ -101,13 +101,13 @@
 ;; the fallback; nothing about trust changes, because the manifest signature
 ;; and the artifact SHA-256 are verified whichever host delivered the bytes.
 (define default-update-base-url
-  "https://dl.jrtx.site/turlamai/autarx/releases/latest/download")
+  "https://dl.jrtx.site/turlamai-labs/autarx/releases/latest/download")
 
 (define github-update-base-url
-  "https://github.com/turlamai/autarx/releases/latest/download")
+  "https://github.com/turlamai-labs/autarx/releases/latest/download")
 
-(define github-release-base "https://github.com/turlamai/autarx/releases")
-(define edge-release-base "https://dl.jrtx.site/turlamai/autarx/releases")
+(define github-release-base "https://github.com/turlamai-labs/autarx/releases")
+(define edge-release-base "https://dl.jrtx.site/turlamai-labs/autarx/releases")
 
 (define current-update-base-url (make-parameter #f))
 ;; Full-URL override (--feed) taking precedence over the base join.

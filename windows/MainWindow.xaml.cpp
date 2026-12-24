@@ -1079,7 +1079,7 @@ winrt::fire_and_forget MainWindow::OnAbout(
   auto issue = mxc::HyperlinkButton{};
   issue.Content(winrt::box_value(L"Report an Issue"));
   issue.NavigateUri(winrt::Windows::Foundation::Uri{
-      L"https://github.com/turlamai/autarx/issues"});
+      L"https://github.com/turlamai-labs/autarx/issues"});
   issue.HorizontalAlignment(mx::HorizontalAlignment::Center);
   issue.Padding({0, 0, 0, 0});
   panel.Children().Append(tagline);
