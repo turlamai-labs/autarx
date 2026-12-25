@@ -1,3 +1,4 @@
+# .NET build output of the Rivet-generated WinUI host (raco rivet build)
 bin/
 obj/
 out/
@@ -7,11 +8,6 @@ artifacts/
 .vs/
 .idea/
 *.user
-*.suo
-*.binlog
-
-TestResults/
-*.lcov
 
 *.DS_Store
 Thumbs.db
