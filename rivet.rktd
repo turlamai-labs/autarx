@@ -1,1 +1,0 @@
-#hasheq((name . "autarx") (display-name . "Autarx") (version . "0.1.0") (build . 1) (identifier . "site.jrtx.autarx.Autarx") (windows-min-version . "10.0.19041.0") (windows-icon . "assets/branding/app.ico") (backend . "racket/autarx/backend.rkt") (module . "backend") (entry . "start") (protocol . 1))
