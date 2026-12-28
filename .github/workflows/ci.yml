@@ -3,8 +3,10 @@ name: ci
 # Contract tests + host build on every push/PR to the migration line.
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, experiment/autarx-rivet]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, experiment/autarx-rivet]
 
 # Single source of truth for the rivet pin; every install step below
@@ -15,7 +17,7 @@ concurrency:
   # Keep an independent quality gate for every main commit. GitHub coalesces
   # queued runs sharing a group even when cancel-in-progress is disabled.
   # Only superseded attempts for the same pull request should be cancelled.
-  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.pull_request.number || github.run_id }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
