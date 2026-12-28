@@ -2,8 +2,10 @@ name: Product Acceptance
 
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main]
 
 permissions:
@@ -15,7 +17,7 @@ env:
 concurrency:
   # Keep each main commit's packaged product-acceptance proof independent.
   # GitHub coalesces pending workflow runs sharing a concurrency group.
-  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.pull_request.number || github.run_id }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -44,4 +46,4 @@ jobs:
         with:
           name: autarx-acceptance-windows
           path: .rivet/acceptance/
-          if-no-files-found: warn
+          if-no-files-found: error
