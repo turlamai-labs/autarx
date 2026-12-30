@@ -68,21 +68,6 @@ jobs:
         shell: bash
         run: raco test racket/
 
-      - name: Export regenerated clients and schema baseline (temporary, remove after commit)
-        shell: bash
-        run: |
-          raco rivet generate
-          raco rivet schema --output rivet-schema.json
-          git status --porcelain
-          git diff > regen.patch
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rivet-regen
-          path: |
-            windows/GeneratedBackend.hpp
-            rivet-schema.json
-            regen.patch
-          if-no-files-found: error
       - name: Rivet release gate
         run: raco rivet doctor --release
       - name: CLI exit-code smoke
