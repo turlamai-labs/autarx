@@ -68,8 +68,6 @@ jobs:
         shell: bash
         run: raco test racket/
 
-      - name: Rivet release gate
-        run: raco rivet doctor --release
       - name: Export regenerated clients and schema baseline (temporary, remove after commit)
         shell: bash
         run: |
@@ -82,6 +80,8 @@ jobs:
             windows/GeneratedBackend.hpp
             rivet-schema.json
           if-no-files-found: error
+      - name: Rivet release gate
+        run: raco rivet doctor --release
       - name: CLI exit-code smoke
         shell: bash
         run: |
