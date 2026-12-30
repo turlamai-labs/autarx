@@ -18,5 +18,3 @@ compiled/
 .keys/
 dist/
 
-# local rivet artifacts, regenerated on every raco rivet build
-rivet-schema.json

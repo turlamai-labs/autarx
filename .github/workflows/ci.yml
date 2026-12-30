@@ -9,10 +9,6 @@ on:
     paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, experiment/autarx-rivet]
 
-# Single source of truth for the rivet pin; every install step below
-# references this so a bump is one edit, not a grep-replace across jobs.
-env:
-  RIVET_PIN: 0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
 concurrency:
   # Keep an independent quality gate for every main commit. GitHub coalesces
   # queued runs sharing a group even when cancel-in-progress is disabled.
@@ -48,7 +44,7 @@ jobs:
 
       - name: Install Rivet (catalog)
         shell: bash
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
 
       - name: Install shared MCP transport
         shell: bash
@@ -72,6 +68,8 @@ jobs:
         shell: bash
         run: raco test racket/
 
+      - name: Rivet release gate
+        run: raco rivet doctor --release
       - name: CLI exit-code smoke
         shell: bash
         run: |
@@ -111,7 +109,7 @@ jobs:
       - name: Install Rivet (catalog)
         shell: bash
         run: |
-          racket -e '(begin (require openssl) (when (eq? (system-type) (quote windows)) (ssl-default-verify-sources (list (getenv "CI_RACKET_ROOTS")))) (dynamic-require (quote (submod pkg/main main)) #f))' -- install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
+          racket -e '(begin (require openssl) (when (eq? (system-type) (quote windows)) (ssl-default-verify-sources (list (getenv "CI_RACKET_ROOTS")))) (dynamic-require (quote (submod pkg/main main)) #f))' -- install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
       - name: Install crypto (updater dependency)
         shell: pwsh
         run: |

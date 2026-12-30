@@ -5,13 +5,6 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
-env:
-  # Single pin source, same value as ci.yml. Release used to reference
-  # env.RIVET_PIN without defining it: the empty ref made `raco pkg
-  # install 'URL#'` silently resolve to rivet main-HEAD, so release
-  # artifacts were built from an untested commit while the contract tests
-  # ran the pinned version (v0.4.1 / v0.4.2 shipped this way).
-  RIVET_PIN: 0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
 permissions:
   contents: write
   id-token: write
@@ -53,7 +46,7 @@ jobs:
           version: stable
           distribution: full
       - name: Install Rivet (catalog)
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
         shell: bash
       - name: Install shared MCP transport
         shell: bash
@@ -83,7 +76,7 @@ jobs:
           distribution: full
       - name: Install Rivet (catalog)
         shell: bash
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
       - name: Install WiX (v5; rivet's MSI toolchain)
         shell: bash
         run: dotnet tool install --global wix --version 5.0.2
@@ -132,7 +125,7 @@ jobs:
           version: stable
           distribution: full
       - name: Install Rivet (catalog)
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
       - uses: actions/download-artifact@v8
         with:
           path: dist
