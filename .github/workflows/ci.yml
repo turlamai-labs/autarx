@@ -72,6 +72,8 @@ jobs:
         shell: bash
         run: raco test racket/
 
+      - name: Rivet release gate
+        run: raco rivet doctor --release
       - name: CLI exit-code smoke
         shell: bash
         run: |
