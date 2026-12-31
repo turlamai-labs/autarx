@@ -6,7 +6,6 @@ on:
     paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, experiment/autarx-rivet]
   pull_request:
-    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, experiment/autarx-rivet]
 
 concurrency:
