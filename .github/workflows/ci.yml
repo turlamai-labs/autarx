@@ -3,19 +3,20 @@ name: ci
 # Contract tests + host build on every push/PR to the migration line.
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, experiment/autarx-rivet]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, experiment/autarx-rivet]
 
-# Single source of truth for the rivet pin; every install step below
-# references this so a bump is one edit, not a grep-replace across jobs.
-env:
-  RIVET_PIN: 0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
+permissions:
+  contents: read
+
 concurrency:
   # Keep an independent quality gate for every main commit. GitHub coalesces
   # queued runs sharing a group even when cancel-in-progress is disabled.
   # Only superseded attempts for the same pull request should be cancelled.
-  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.pull_request.number || github.run_id }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -46,11 +47,11 @@ jobs:
 
       - name: Install Rivet (catalog)
         shell: bash
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}'
+        run: raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
 
       - name: Install shared MCP transport
         shell: bash
-        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
       - name: Install autarx core
         shell: bash
         # cygpath -m: Racket needs a Windows-mixed path in the file:// URL —
@@ -59,7 +60,7 @@ jobs:
 
       - name: Install Glaze for replacement host
         shell: bash
-        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
+        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai-labs/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
       - name: Compile replacement Glaze host
         shell: bash
         run: raco make host/main.rkt
@@ -70,6 +71,8 @@ jobs:
         shell: bash
         run: raco test racket/
 
+      - name: Rivet release gate
+        run: raco rivet doctor --release
       - name: CLI exit-code smoke
         shell: bash
         run: |
@@ -98,20 +101,32 @@ jobs:
           distribution: full
           variant: CS
           version: '9.3'
+      - name: Use verified Mozilla roots for Racket on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP 'racket-trusted-roots.pem'
+          node -e 'const roots=require("node:tls").rootCertificates; if(roots.length<50) process.exit(1); require("node:fs").writeFileSync(process.argv[1], roots.join("\n")+"\n",{flag:"wx"})' $bundle
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path $bundle -PathType Leaf)) { throw 'Missing trusted roots' }
+          "CI_RACKET_ROOTS=$bundle" >> $env:GITHUB_ENV
       - name: Install Rivet (catalog)
         shell: bash
-        run: raco pkg install --auto --no-docs 'https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}'
+        run: |
+          racket -e '(begin (require openssl) (when (eq? (system-type) (quote windows)) (ssl-default-verify-sources (list (getenv "CI_RACKET_ROOTS")))) (dynamic-require (quote (submod pkg/main main)) #f))' -- install --auto --no-docs 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
       - name: Install crypto (updater dependency)
         shell: pwsh
-        run: raco pkg install --auto --no-docs crypto
+        run: |
+          racket -e '(begin (require openssl) (when (eq? (system-type) (quote windows)) (ssl-default-verify-sources (list (getenv "CI_RACKET_ROOTS")))) (dynamic-require (quote (submod pkg/main main)) #f))' -- install --auto --no-docs crypto
       - name: Install shared MCP transport
         shell: bash
-        run: raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+        run: |
+          racket -e '(begin (require openssl) (when (eq? (system-type) (quote windows)) (ssl-default-verify-sources (list (getenv "CI_RACKET_ROOTS")))) (dynamic-require (quote (submod pkg/main main)) #f))' -- install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
       - name: Install autarx core
         shell: bash
         # cygpath -m: Racket needs a Windows-mixed path in the file:// URL —
         # git-bash's $PWD is a POSIX path Racket cannot resolve.
-        run: raco pkg install --auto --no-docs --name autarx-core --link "file://$(cygpath -m "$PWD/racket")"
+        run: |
+          racket -e '(begin (require openssl) (when (eq? (system-type) (quote windows)) (ssl-default-verify-sources (list (getenv "CI_RACKET_ROOTS")))) (dynamic-require (quote (submod pkg/main main)) #f))' -- install --auto --no-docs --name autarx-core --link "file://$(cygpath -m "$PWD/racket")"
       - name: Build host
         shell: pwsh
         run: raco rivet build

@@ -12,7 +12,7 @@
 
 Autarx 是 Windows 专用产品——它伴随只跑在 Windows 上的厂商工具链（达芬奇、tresos、ISOLAR）而存在。CLI 和 MCP 共用 Racket 领域核心。AUTOSAR 支持范围由产品契约规定，不代表支持所有 ARXML。
 
-从[官方 Releases](https://github.com/turlamai/autarx/releases)选择明确标注系统和架构的附件，阅读该版本说明并核对附带校验文件。未列出的附件或平台不视为已交付。预览构建可能没有系统发行者签名或公证；不要为安装而关闭系统安全保护。
+从[官方 Releases](https://github.com/turlamai-labs/autarx/releases)选择明确标注系统和架构的附件，阅读该版本说明并核对附带校验文件。未列出的附件或平台不视为已交付。预览构建可能没有系统发行者签名或公证；不要为安装而关闭系统安全保护。
 
 ## 第一次使用
 
@@ -38,7 +38,7 @@ Autarx 是 Windows 专用产品——它伴随只跑在 Windows 上的厂商工�
 
 ## 获得帮助
 
-在 [GitHub Issues](https://github.com/turlamai/autarx/issues) 反馈，中文或英文均可。提供版本、系统与架构、安装渠道、复现步骤、预期和实际结果。先用合成样本复现；不要附上密钥、授权文件、数据库、原始私密文档或完整日志。公开支持不承诺响应时限。
+在 [GitHub Issues](https://github.com/turlamai-labs/autarx/issues) 反馈，中文或英文均可。提供版本、系统与架构、安装渠道、复现步骤、预期和实际结果。先用合成样本复现；不要附上密钥、授权文件、数据库、原始私密文档或完整日志。公开支持不承诺响应时限。
 
 ## 深入阅读
 
@@ -52,5 +52,5 @@ Autarx 是 Windows 专用产品——它伴随只跑在 Windows 上的厂商工�
 MCP 服务使用标准 JSON-RPC 初始化：发送包含 protocolVersion、capabilities 和 clientInfo 的 `initialize` 请求，再发送 `notifications/initialized` 通知。关闭 stdin 结束会话，不再支持旧版 `bye` 文本行。已初始化的工具调用（包括未知工具）在工作空间已有 `.autarx` 目录时保留尽力审计，非法协议报文在分发前拒绝。从源码运行时先安装 `mcp-stdio` v0.1.0，再链接核心包；打包 CLI 内嵌该依赖。
 
 ```sh
-raco pkg install --auto --no-docs 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+raco pkg install --auto --no-docs 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
 ```

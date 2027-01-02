@@ -78,7 +78,7 @@ BUILD="$(sed -nE 's/.*\(build \. ([0-9]+)\).*/\1/p' "$ROOT/rivet.rktd" | head -n
   echo "error: could not read application id/build from rivet.rktd" >&2
   exit 1
 }
-BASE_URL="${RELEASE_ASSET_BASE_URL:-https://github.com/turlamai/autarx/releases/download/$TAG}"
+BASE_URL="${RELEASE_ASSET_BASE_URL:-https://github.com/turlamai-labs/autarx/releases/download/$TAG}"
 
 raco rivet sign-manifest \
   --application-id "$APP_ID" \

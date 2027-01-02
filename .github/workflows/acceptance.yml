@@ -2,20 +2,21 @@ name: Product Acceptance
 
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main]
 
 permissions:
   contents: read
 
 env:
-  RIVET_PIN: 0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
 
 concurrency:
   # Keep each main commit's packaged product-acceptance proof independent.
   # GitHub coalesces pending workflow runs sharing a concurrency group.
-  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.pull_request.number || github.run_id }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -34,8 +35,8 @@ jobs:
       - name: Install pinned dependencies and link core
         shell: pwsh
         run: |
-          raco pkg install --auto --no-docs "https://github.com/turlamai/rivet.git#$env:RIVET_PIN" crypto
-          raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai/mcp-stdio.git#v0.1.0'
+          raco pkg install --auto --no-docs "https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3" crypto
+          raco pkg install --auto --no-docs --name mcp-stdio 'https://github.com/turlamai-labs/mcp-stdio.git#v0.1.0'
           raco pkg install --auto --no-docs --name autarx-core --link racket
       - name: Run executable product acceptance
         run: raco rivet acceptance --json
@@ -44,4 +45,4 @@ jobs:
         with:
           name: autarx-acceptance-windows
           path: .rivet/acceptance/
-          if-no-files-found: warn
+          if-no-files-found: error

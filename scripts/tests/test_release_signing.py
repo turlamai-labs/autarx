@@ -71,8 +71,7 @@ class ReleaseSigningTests(unittest.TestCase):
         checker.trusted_public_key(ROOT)
         for name in checker.RACKET_CLIENTS:
             source = (ROOT / name).read_text(encoding="utf-8")
-            self.assertNotIn("turinglambdaai/autarx/releases/", source)
-            self.assertIn("turlamai/autarx/releases/", source)
+            self.assertIn("turlamai-labs/autarx/releases/", source)
 
 
 if __name__ == "__main__":

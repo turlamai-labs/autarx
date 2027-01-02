@@ -142,7 +142,7 @@ release pipeline can no longer publish without it.
 > shape, so its **first `autarx update` against 0.4.1 or later fails
 > closed** with a verification error instead of updating. To cross over,
 > download the zip for your platform from the
-> [0.4.1 release page](https://github.com/turinglambdaai/autarx/releases/tag/v0.4.1)
+> [0.4.1 release page](https://github.com/turlamai-labs/autarx/releases/tag/v0.4.1)
 > once and replace the existing binary (verify against the `.sha256`
 > sidecar). From 0.4.1 on, `autarx update` works unattended again. The
 > macOS workbench is unaffected — its in-app updater already verifies the
@@ -354,4 +354,3 @@ silicon, macOS 14+); the Windows and Linux hosts are in development.
 ### Removed
 
 - .NET/Avalonia implementation tree (`src/`, `tests/`, `Autarx.slnx`)
-
